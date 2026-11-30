@@ -11,6 +11,7 @@
   KV_ID      KV 命名空间 ID，默认沿用 cfe 的命名空间。
   EDITION    部署形态："明文版"（默认）/ "小说混淆版"。
              注：仓库内不存在 "CFNext-混淆版.js"，沿用旧 EDITION 会部署失败。
+  LOGIN_PATH 面板固定入口，默认 admin（绑定名 L），入口为 /<LOGIN_PATH>。
 
 ⚠️ 关键点：ES module 必须用 Content-Type: application/javascript+module，
    否则 Cloudflare 会报 "Cannot use import statement outside a module"。
@@ -27,6 +28,7 @@ KV_ID = os.environ.get('KV_ID', '43c7b97bffcc4e50b33a9f5904783426')
 U_VAL = (os.environ.get('U') or 'e4eb2fe7-a883-4aa7-8d71-396c337495ab').strip()
 PATH_VAL = (os.environ.get('PATH_VAL') or '/ecaefgzhti').strip()
 UUID_VAL = (os.environ.get('UUID_VAL') or U_VAL).strip()
+LOGIN_VAL = (os.environ.get('LOGIN_PATH') or 'admin').strip()
 
 EDITION = (os.environ.get('EDITION') or '明文版').strip() or '明文版'
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,8 +51,10 @@ bindings = [
     {'type': 'plain_text', 'name': 'WS_PATH', 'text': PATH_VAL},
     {'type': 'plain_text', 'name': 'ENABLE_TROJAN', 'text': 'true'},
     {'type': 'plain_text', 'name': 'ENABLE_XHTTP', 'text': 'true'},
+    {'type': 'plain_text', 'name': 'L', 'text': LOGIN_VAL},
 ]
 print('bindings: %s' % ', '.join(b['name'] for b in bindings))
+print('login path: /%s' % LOGIN_VAL)
 
 meta = {
     'main_module': 'worker.js',
